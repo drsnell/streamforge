@@ -15,6 +15,8 @@ jobs:
     environment: dev
 
     steps:
+      - uses: actions/checkout@v6
+
       - name: "Azure Login"
         uses: azure/login@v2
         with:
@@ -33,7 +35,7 @@ jobs:
 
       - name: "Terraform Init"
         id: init
-        run: terraform init -input=false -backend-config="storage_account_name=streamforgetfstate2025" -backend-config="container_name=tfstate" -backend-config="key=dev.terraform.tfstate"
+        run: terraform init #-input=false -backend-config="storage_account_name=streamforgetfstate2025" -backend-config="container_name=tfstate" -backend-config="key=dev.terraform.tfstate"
 
       - name: "Terraform Validate"
         id: validate
