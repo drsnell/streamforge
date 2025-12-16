@@ -1,3 +1,4 @@
+# Test Terraform plan on Pull Requests
 name: "On Pull Request - Terraform Plan"
 on:
   pull_request:
