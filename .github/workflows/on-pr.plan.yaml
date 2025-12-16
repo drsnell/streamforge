@@ -34,7 +34,7 @@ jobs:
 
       - name: "Terraform Init"
         id: init
-        run: terraform init -input=false
+        run: terraform init -input=false -backend-config="storage_account_name=streamforgetfstate2025" -backend-config="container_name=tfstate" -backend-config="key=dev.terraform.tfstate"
 
       - name: "Terraform Validate"
         id: validate
