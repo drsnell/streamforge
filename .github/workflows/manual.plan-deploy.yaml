@@ -15,8 +15,7 @@ on:
 jobs:
   terraform_plan:
     runs-on: ubuntu-latest
-    environment: dev
-
+    
     steps:
       - name: "Checkout Step"
         uses: actions/checkout@v6.0.1
