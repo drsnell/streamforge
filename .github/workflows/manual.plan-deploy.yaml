@@ -54,6 +54,7 @@ jobs:
         continue-on-error: true
 
   terraform_apply:
+      needs: [terraform_plan]
       runs-on: ubuntu-latest
       environment: dev
 
