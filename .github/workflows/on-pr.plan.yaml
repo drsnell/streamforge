@@ -35,7 +35,13 @@ jobs:
 
       - name: "Terraform Init"
         id: init
-        run: terraform init #-input=false -backend-config="storage_account_name=streamforgetfstate2025" -backend-config="container_name=tfstate" -backend-config="key=dev.terraform.tfstate"
+        run: |
+          export AZURE_TENANT_ID=$AZURE_TENANT_ID
+          export AZURE_CLIENT_ID=$AZURE_CLIENT_ID
+          terraform init -input=false -no-color
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
 
       - name: "Terraform Validate"
         id: validate
