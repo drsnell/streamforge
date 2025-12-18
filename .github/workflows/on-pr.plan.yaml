@@ -38,15 +38,15 @@ jobs:
         run: |
           export AZURE_TENANT_ID=$ARM_TENANT_ID
           export AZURE_CLIENT_ID=$ARM_CLIENT_ID
-          terraform init -input=false -no-color
+          terraform init -input=false
         env:
           ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
 
       - name: "Terraform Validate"
         id: validate
-        run: terraform validate -no-color
+        run: terraform validate
 
       - name: "Terraform Plan"
         id: plan
-        run: terraform plan -input=false -no-color
+        run: terraform plan -input=false

@@ -45,7 +45,7 @@ jobs:
 
       - name: "Terraform Destroy"
         id: destroy
-        run: terraform plan -destroy -no-color -input=false
+        run: terraform plan -destroy -input=false
         continue-on-error: true
 
   terraform_apply:
