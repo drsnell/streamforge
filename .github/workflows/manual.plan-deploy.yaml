@@ -1,16 +1,6 @@
 name: "Manual - Terraform Plan and Deploy"
 on:
   workflow_dispatch:
-    inputs:
-      logLevel:
-        description: "Log Level"
-        required: true
-        default: 'warning'
-        type: choice
-        options:
-          - info
-          - warning
-          - debug
 
 permissions:
   id-token: write
@@ -58,7 +48,7 @@ jobs:
       - name: "Terraform Plan"
         id: plan
         run: |
-          terraform plan -no-color -input=false -out=tfplan
+          terraform plan -input=false -out=tfplan
           terraform show -no-color tfplan > plan.txt
         env:
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
@@ -91,7 +81,7 @@ jobs:
       environment: dev
 
       steps:
-        - name: "GitHub Checkout"
+        - name: "Checkout Step"
           uses: actions/checkout@v6.0.1
 
         - name: "Azure Login"

@@ -12,7 +12,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - name: "Checkout Step"
+        uses: actions/checkout@v6
 
       - name: "Azure Login"
         uses: azure/login@v2
@@ -47,7 +48,7 @@ jobs:
       - name: "Terraform Plan"
         id: plan
         run: |
-          terraform plan -no-color -input=false -out=tfplan
+          terraform plan -input=false -out=tfplan
           terraform show -no-color tfplan > plan.txt
         env:
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
