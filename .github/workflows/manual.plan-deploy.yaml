@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   terraform_plan:
+    name: "Terraform Plan"
     runs-on: ubuntu-latest
 
     steps:
@@ -31,7 +32,11 @@ jobs:
           tenant-id: ${{secrets.AZURE_TENANT_ID}}
           subscription-id: ${{vars.AZURE_SUBSCRIPTION_ID}}
 
-      - uses: hashicorp/setup-terraform@v3.1.2
+      - name: "Terraform Setup"
+        uses: hashicorp/setup-terraform@v3.1.2
+        with:
+          terraform_version: "1.14.2"
+
       - name: "Terraform Format"
         id: fmt
         run: terraform fmt -recursive -check
@@ -59,7 +64,7 @@ jobs:
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
         continue-on-error: true
 
-      - name: Display the plan summary
+      - name: Display the Plan Summary
         id: display
         run: |
           {
@@ -80,6 +85,7 @@ jobs:
           cat plan.md >> $GITHUB_STEP_SUMMARY
 
   terraform_apply:
+      name: "Terraform Apply"
       needs: [terraform_plan]
       runs-on: ubuntu-latest
       environment: dev
@@ -95,11 +101,10 @@ jobs:
             tenant-id: ${{secrets.AZURE_TENANT_ID}}
             subscription-id: ${{vars.AZURE_SUBSCRIPTION_ID}}
         
-        - uses: hashicorp/setup-terraform@v3.1.2
-        - name: "Terraform Format"
-          id: fmt
-          run: terraform fmt -recursive -check
-          continue-on-error: true
+        - name: "Terraform Setup"
+          uses: hashicorp/setup-terraform@v3.1.2
+          with:
+            terraform_version: "1.14.2"
 
         - name: "Terraform Init"
           id: init

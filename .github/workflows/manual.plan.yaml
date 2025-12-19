@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   terraform_plan:
+    name: "Terraform Plan"
     runs-on: ubuntu-latest
 
     steps:
@@ -19,14 +20,15 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - uses: hashicorp/setup-terraform@v3
+      
+      - name: "Terraform Setup"    
+        uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.14.2"
         
-      - name: "Terraform fmt"
+      - name: "Terraform Format"
         id: fmt
-        run: terraform fmt -check
+        run: terraform fmt -recursive -check
         continue-on-error: true
 
       - name: "Terraform Init"
@@ -51,7 +53,7 @@ jobs:
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
         continue-on-error: true
 
-      - name: Display the plan summary
+      - name: Display the Plan Summary
         id: display
         run: |
           {

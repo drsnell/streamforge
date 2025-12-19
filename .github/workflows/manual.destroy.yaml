@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   terraform_plan:
+    name: "Terraform Destroy - Plan"
     runs-on: ubuntu-latest
 
     steps:
@@ -30,29 +31,29 @@ jobs:
           client-id: ${{secrets.AZURE_CLIENT_ID}}
           tenant-id: ${{secrets.AZURE_TENANT_ID}}
           subscription-id: ${{vars.AZURE_SUBSCRIPTION_ID}}
-
-      - uses: hashicorp/setup-terraform@v3.1.2
+      
+      - name: "Terraform Setup"
+        uses: hashicorp/setup-terraform@v3.1.2
+        with:
+          terraform_version: "1.14.2"
         
       - name: "Terraform Init"
         id: init
         run: |
-          export AZURE_CLIENT_ID=$ARM_CLIENT_ID
-          export AZURE_TENANT_ID=$ARM_TENANT_ID
-          export AZURE_SUBSCRIPTION_ID=$ARM_SUBSCRIPTION_ID
           terraform init -upgrade -input=false
         env:
           ARM_CLIENT_ID: ${{secrets.AZURE_CLIENT_ID}}
           ARM_TENANT_ID: ${{secrets.AZURE_TENANT_ID}}
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
 
-      - name: "Terraform Destroy"
+      - name: "Terraform Destroy - Plan"
         id: destroy
         run: |
           terraform plan -destroy -no-color -input=false -out=tfplan
           terraform show -no-color tfplan > plan.txt
         continue-on-error: true
 
-      - name: Display the plan summary
+      - name: Display the Plan Summary
         id: display
         run: |
           {
@@ -73,6 +74,7 @@ jobs:
           cat plan.md >> $GITHUB_STEP_SUMMARY
 
   terraform_apply:
+      name: "Terraform Destroy"
       needs: [terraform_plan]
       runs-on: ubuntu-latest
       environment: dev
@@ -88,11 +90,10 @@ jobs:
             tenant-id: ${{secrets.AZURE_TENANT_ID}}
             subscription-id: ${{vars.AZURE_SUBSCRIPTION_ID}}
         
-        - uses: hashicorp/setup-terraform@v3.1.2
-        - name: "Terraform Format"
-          id: fmt
-          run: terraform fmt -recursive -check
-          continue-on-error: true
+        - name: "Terraform Setup"
+          uses: hashicorp/setup-terraform@v3.1.2
+          with:
+            terraform_version: "1.14.2"
 
         - name: "Terraform Init"
           id: init
