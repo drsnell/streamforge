@@ -51,7 +51,7 @@ jobs:
         id: plan
         run: |
           terraform plan -input=false -out=tfplan
-          terraform show tfplan > plan.txt
+          terraform show -no-color tfplan > plan.txt
         env:
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
         continue-on-error: true
