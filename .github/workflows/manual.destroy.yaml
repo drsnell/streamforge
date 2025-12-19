@@ -51,6 +51,8 @@ jobs:
         run: |
           terraform plan -destroy -no-color -input=false -out=tfplan
           terraform show -no-color tfplan > plan.txt
+        env:
+          ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
         continue-on-error: true
 
       - name: Display the Plan Summary
