@@ -12,7 +12,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - name: "Checkout Step"
+        uses: actions/checkout@v6
 
       - name: "Azure Login"
         uses: azure/login@v2

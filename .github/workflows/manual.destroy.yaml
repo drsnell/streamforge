@@ -82,7 +82,7 @@ jobs:
       environment: dev
 
       steps:
-        - name: "GitHub Checkout"
+        - name: "Checkout Step"
           uses: actions/checkout@v6.0.1
 
         - name: "Azure Login"
