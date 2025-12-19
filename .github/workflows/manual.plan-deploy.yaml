@@ -29,7 +29,7 @@ jobs:
         with:
           client-id: ${{secrets.AZURE_CLIENT_ID}}
           tenant-id: ${{secrets.AZURE_TENANT_ID}}
-          subscription-id: ${{secrets.AZURE_SUBSCRIPTION_ID}}
+          subscription-id: ${{vars.AZURE_SUBSCRIPTION_ID}}
 
       - uses: hashicorp/setup-terraform@v3.1.2
       - name: "Terraform Format"
@@ -40,14 +40,10 @@ jobs:
       - name: "Terraform Init"
         id: init
         run: |
-          export AZURE_CLIENT_ID=$ARM_CLIENT_ID
-          export AZURE_TENANT_ID=$ARM_TENANT_ID
-          export AZURE_SUBSCRIPTION_ID=$ARM_SUBSCRIPTION_ID
-          terraform init -upgrade -input=false
+          terraform init -upgrade -input=false 
         env:
           ARM_CLIENT_ID: ${{secrets.AZURE_CLIENT_ID}}
           ARM_TENANT_ID: ${{secrets.AZURE_TENANT_ID}}
-          ARM_SUBSCRIPTION_ID: ${{secrets.AZURE_SUBSCRIPTION_ID}}
       
       - name: "Terraform Validate"
         id: validate
@@ -58,6 +54,8 @@ jobs:
         run: |
           terraform plan -no-color -input=false -out=tfplan
           terraform show -no-color tfplan > plan.txt
+        env:
+          ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
         continue-on-error: true
 
       - name: Display the plan summary
@@ -105,15 +103,11 @@ jobs:
         - name: "Terraform Init"
           id: init
           run: |
-            export AZURE_CLIENT_ID=$ARM_CLIENT_ID
-            export AZURE_TENANT_ID=$ARM_TENANT_ID
-            export AZURE_SUBSCRIPTION_ID=$ARM_SUBSCRIPTION_ID
             terraform init -input=false
           env:
             ARM_CLIENT_ID: ${{secrets.AZURE_CLIENT_ID}}
             ARM_TENANT_ID: ${{secrets.AZURE_TENANT_ID}}
-            ARM_SUBSCRIPTION_ID: ${{secrets.AZURE_SUBSCRIPTION_ID}}
         
         - name: "Terraform Apply"
           run: |
-            terraform apply -auto-approve
+            terraform apply -auto-approve -input=false
