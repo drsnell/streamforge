@@ -34,7 +34,7 @@ jobs:
         run: |
           export AZURE_TENANT_ID=$ARM_TENANT_ID
           export AZURE_CLIENT_ID=$ARM_CLIENT_ID
-          terraform init -input=false
+          terraform init -upgrade -input=false
         env:
           ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
