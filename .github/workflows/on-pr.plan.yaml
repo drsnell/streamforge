@@ -1,7 +1,6 @@
 name: "On Pull Request - Terraform Plan"
 on:
   pull_request:
-    types: [opened, edited]
     branches:
       - 'main'
   
@@ -9,7 +8,6 @@ permissions:
     id-token: write
     contents: read
 
-#Test
 jobs:
   terraform_plan:
     name: "Terraform Plan"
