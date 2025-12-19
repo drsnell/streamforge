@@ -1,16 +1,6 @@
 name: "Manual - Terraform Destroy"
 on:
   workflow_dispatch:
-    inputs:
-      logLevel:
-        description: "Log Level"
-        required: true
-        default: 'warning'
-        type: choice
-        options:
-          - info
-          - warning
-          - debug
 
 permissions:
   id-token: write
@@ -49,8 +39,8 @@ jobs:
       - name: "Terraform Destroy - Plan"
         id: destroy
         run: |
-          terraform plan -destroy -no-color -input=false -out=tfplan
-          terraform show -no-color tfplan > plan.txt
+          terraform plan -destroy -input=false -out=tfplan
+          terraform show tfplan > plan.txt
         env:
           ARM_SUBSCRIPTION_ID: ${{vars.AZURE_SUBSCRIPTION_ID}}
         continue-on-error: true
