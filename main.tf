@@ -1,8 +1,8 @@
-resource "azurerm_resource_group" "example" {
-  name     = "testResourceGroup1"
+resource "azurerm_resource_group" "streamforge_project_rg" {
+  name     = "rg-streamforge-project"
   location = "westeurope"
 
   tags = {
-    environment = "Production"
+    environment = "development"
   }
 }

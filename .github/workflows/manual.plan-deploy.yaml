@@ -49,11 +49,11 @@ jobs:
       
       - name: "Terraform Validate"
         id: validate
-        run: terraform validate -no-color
+        run: terraform validate
         
       - name: "Terraform Plan"
         id: plan
-        run: terraform plan -no-color -input=false
+        run: terraform plan -input=false
         continue-on-error: true
 
   terraform_apply:
@@ -91,4 +91,3 @@ jobs:
         - name: "Terraform Apply"
           run: |
             terraform apply -auto-approve
-            
