@@ -8,6 +8,7 @@ permissions:
     id-token: write
     contents: read
     actions: read
+    pull-requests: write
 
 jobs:
   terraform_plan:
@@ -88,7 +89,7 @@ jobs:
         uses: aquasecurity/setup-trivy@v0.2.4
         with:
           cache: true
-          version: v0.68.1
+          version: v0.68.2
       
       - name: Run Trivy Vulnerability Scanner
         id: trivy
