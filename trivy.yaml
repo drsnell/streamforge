@@ -4,7 +4,7 @@ exit-code: 1
 # output: "sarif-1.sarif"
 # Report will be created in table format, and saved to app-specific directory
 format: "table"
-output: "trivy/trivy-report.txt"
+output: "/trivy/trivy-report.txt"
 report: "all"
 misconfiguration:
   scanners:
