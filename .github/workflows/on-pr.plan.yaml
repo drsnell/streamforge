@@ -62,8 +62,12 @@ jobs:
         continue-on-error: true
 
       - name: "Display TFLint Summary"
-        if: always()
-        run: cat $GITHUB_STEP_SUMMARY
+        id: display
+        run: |
+          {
+            tflint --format github-pr-check --recursive --config "$(pwd)/.tflint.hcl" > tflint-report.md || true
+            cat tflint-report.md >> $GITHUB_STEP_SUMMARY
+          }
 
   terraform_plan:
     name: "Terraform Plan"
