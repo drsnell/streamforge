@@ -47,19 +47,18 @@ jobs:
         with:
           tflint_wrapper: true
           tflint_version: v0.52.0
-          cache: true
 
       - name: Show version
         run: tflint --version
 
       - name: Init TFLint
         run: tflint --init
-        env:
-         GITHUB_TOKEN: ${{ github.token }}
 
-      - id: tflint
-        run: tflint -f compact
-        continue-on-error: true
+      - name: TFlint
+        id: tflint
+        working-directory: ${{ env.WORKING_DIR }}
+        run: |
+          tflint --recursive --config "$(pwd)/.tflint.hcl"
 
   terraform_plan:
     name: "Terraform Plan"
