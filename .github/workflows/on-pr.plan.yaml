@@ -45,6 +45,7 @@ jobs:
       - uses: terraform-linters/setup-tflint@v6
         name: Setup TFLint
         with:
+          tflint_wrapper: true
           tflint_version: v0.52.0
           cache: true
 
@@ -53,10 +54,15 @@ jobs:
 
       - name: Init TFLint
         run: tflint --init
+        env:
+         GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Run TFLint
-        run: tflint
+      - id: tflint
+        run: tflint -f compact
         continue-on-error: true
+
+      - if: always()
+        run: echo ${{ steps.tflint.outputs.stdout }}
 
   terraform_plan:
     name: "Terraform Plan"
