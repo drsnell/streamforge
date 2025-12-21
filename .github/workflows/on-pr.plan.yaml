@@ -51,9 +51,7 @@ jobs:
       - uses: terraform-linters/setup-tflint@v6
         name: Setup TFLint
         with:
-          tflint_wrapper: true
           tflint_version: v0.52.0
-          cache: true
 
       - name: Show version
         run: tflint --version
@@ -63,11 +61,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: TFlint
-        id: tflint
-        working-directory: ${{ env.WORKING_DIR }}
-        run: |
-          tflint --recursive --config "$(pwd)/.tflint.hcl"
+      - name: Run TFLint
+        run: tflint -f compact --recursive
         continue-on-error: true
 
   terraform_plan:
