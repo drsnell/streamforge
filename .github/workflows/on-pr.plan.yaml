@@ -35,10 +35,13 @@ jobs:
           sarif_file: 'trivy-results.sarif'
 
   tflint-check:
-    name: "TFLint Check"
+    name: "Tflint Scan"
     runs-on: ubuntu-latest
 
     steps:
+      - name: "Checkout Step"
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+
       - uses: terraform-linters/setup-tflint@v6
         name: Setup TFLint
         with:
