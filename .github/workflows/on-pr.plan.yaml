@@ -7,8 +7,9 @@ on:
 permissions:
     id-token: write
     contents: read
-    actions: read
+    actions: write
     pull-requests: write
+    security-events: write
 
 jobs:
   trivy-checks:
