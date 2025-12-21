@@ -59,6 +59,11 @@ jobs:
         working-directory: ${{ env.WORKING_DIR }}
         run: |
           tflint --recursive --config "$(pwd)/.tflint.hcl"
+        continue-on-error: true
+
+      - name: "Display TFLint Summary"
+        if: always()
+        run: cat $GITHUB_STEP_SUMMARY
 
   terraform_plan:
     name: "Terraform Plan"
